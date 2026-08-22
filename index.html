@@ -1,0 +1,564 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HYDROP CLUB - Checkout</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <!-- Stripe.js (motor de pago) -->
+    <script src="https://js.stripe.com/v3/"></script>
+    <!-- Aquí iría tu píxel de Meta / analytics -->
+    <link rel="stylesheet" href="styles.css">
+
+</head>
+<body>
+
+    <!-- Top Bar -->
+    <header class="top-bar">
+        <div class="logo">HYDROP<span>.</span></div>
+        <div class="secure-badge">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <rect x="3" y="11" width="18" height="11" rx="2" ry="2"/>
+                <path d="M7 11V7a5 5 0 0 1 10 0v4"/>
+            </svg>
+            Pago Seguro
+        </div>
+    </header>
+
+    <!-- Esteban Hero Carousel -->
+    <div class="hero-carousel">
+        <button class="hero-flecha izq" onclick="heroMover(-1)" aria-label="Foto anterior">&#8249;</button>
+        <button class="hero-flecha der" onclick="heroMover(1)" aria-label="Foto siguiente">&#8250;</button>
+        <div class="hero-track" id="heroTrack">
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=prensa2" alt="Esteban en prensa" loading="eager" class="portrait" style="object-fit:contain;background:#fff"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero6" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero17" alt="Esteban" loading="eager" class="portrait"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero13" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero16" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=esteban3" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero1" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero3" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero14" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero2" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero4" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero9" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero12" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero10" alt="Esteban" loading="eager"></div>
+            <div class="hero-slide"><img src="https://placehold.co/800x600/111/888?text=hero15" alt="Esteban" loading="eager" class="portrait" style="object-position:center 72%"></div>
+        </div>
+    </div>
+    <script>
+    (function(){
+        var track = document.getElementById('heroTrack');
+        var slides = track.children.length;
+        function visibles(){ return window.innerWidth <= 600 ? 2 : 3; }
+        var pos = 0, timer = null;
+        var flechaIzq = document.querySelector('.hero-flecha.izq');
+        function pintar(){
+            track.style.transform = 'translateX(-' + (pos * (100 / visibles())) + '%)';
+            if (flechaIzq) flechaIzq.style.display = pos === 0 ? 'none' : 'flex';
+        }
+        function mover(d){
+            var max = slides - visibles();
+            pos += d;
+            if (pos > max) pos = 0;
+            if (pos < 0) pos = max;
+            pintar();
+        }
+        function arrancar(){ if (timer) clearInterval(timer); timer = setInterval(function(){ mover(1); }, 5000); }
+        window.heroMover = function(d){ mover(d); arrancar(); };
+        // arrastre universal: dedo en celular Y mouse en computador
+        var x0 = null;
+        track.addEventListener('pointerdown', function(e){ x0 = e.clientX; track.style.cursor = 'grabbing'; }, {passive: true});
+        window.addEventListener('pointerup', function(e){
+            if (x0 === null) return;
+            var dx = e.clientX - x0;
+            if (Math.abs(dx) > 30) { mover(dx < 0 ? 1 : -1); arrancar(); }
+            x0 = null; track.style.cursor = 'grab';
+        }, {passive: true});
+        pintar();
+        arrancar();
+    })();
+    </script>
+
+    <main class="container">
+
+        <!-- Product Summary Card -->
+        <section class="card product-card">
+            <div class="product-header">
+                <div>
+                    <h1 class="product-name">HYDROP CLUB</h1>
+                    <p class="product-subtitle">Membres&iacute;a mensual &mdash; Academia de Dropshipping con Inteligencia Artificial</p>
+                </div>
+                <div class="price-block">
+                    <div class="price-original">$100/mes</div>
+                    <div class="price-current">$29 <span>/mes</span></div>
+                    <div style="font-size:0.75rem;color:#22c55e;margin-top:2px;">Menos de $1 al d&iacute;a</div>
+                    <div id="precioLocal" style="font-size:0.95rem;font-weight:800;color:#ffffff;margin-top:6px;"></div>
+                    <div class="discount-badge">71% de descuento</div>
+                </div>
+            </div>
+
+            <div class="separator"></div>
+
+            <p class="benefits-title">Lo que obtienes</p>
+            <ul class="benefits-list">
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    Aprende a generar el salario de todo un mes en un solo d&iacute;a
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    +2,500 emprendedores en 15 pa&iacute;ses ya lo est&aacute;n logrando
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    Clases en vivo semanales
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    Metodolog&iacute;a 2026 probada paso a paso
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    Chat de soporte en horario laboral
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    Puedes hacerlo desde cualquier pa&iacute;s
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    7 d&iacute;as de garant&iacute;a
+                </li>
+                <li>
+                    <div class="check-icon">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round">
+                            <polyline points="20 6 9 17 4 12"/>
+                        </svg>
+                    </div>
+                    +10 horas de clases grabadas en HD
+                </li>
+            </ul>
+        </section>
+
+        <!-- Payment Form -->
+        <section class="card form-section">
+            <div class="form-glow"></div>
+            <h2 class="form-title">Completa tu pago</h2>
+            <p class="form-subtitle">Ingresa tus datos para activar tu membres&iacute;a</p>
+
+            <form id="payment-form" novalidate>
+                <div class="plan-titulo">Elige tu plan</div>
+                <div class="planes-grid">
+                <div class="plan1 on" id="planMensual" onclick="selPlan('mensual')">
+                    <div class="p1-nombre">Mensual</div>
+                    <div class="p1-flex"><div class="p1-precio">$29<small>/mes</small></div>
+                    <div class="p1-detalle">$29 facturado<br>mensualmente</div></div>
+                    <div class="p1-radio"></div>
+                </div>
+                <div class="plan1" id="planAnual" onclick="selPlan('anual')">
+                    <span class="p1-badge">RECOMENDADO &middot; AHORRA 72%</span>
+                    <div class="p1-nombre">Anual</div>
+                    <div class="p1-flex"><div class="p1-precio">$8<small>.25/mes</small></div>
+                    <div class="p1-detalle">$99 facturado<br>anualmente</div></div>
+                    <div class="p1-radio"></div>
+                </div>
+                <div class="plan1" id="planVitalicio" onclick="selPlan('vitalicio')">
+                    <div class="p1-nombre">Vitalicio</div>
+                    <div class="p1-flex"><div class="p1-precio">$297<small> &uacute;nico</small></div>
+                    <div class="p1-detalle">Paga una vez,<br>acceso para siempre</div></div>
+                    <div class="p1-radio"></div>
+                </div>
+                </div>
+
+                <div class="field" style="margin-top:18px;">
+                    <label for="nombre">Nombre completo</label>
+                    <input id="nombre" name="nombre" type="text" autocomplete="name" placeholder="Tu nombre" required>
+                </div>
+                <div class="field">
+                    <label for="email">Correo electr&oacute;nico</label>
+                    <input id="email" name="email" type="email" autocomplete="email" placeholder="tucorreo@ejemplo.com" required>
+                    <div id="emailSugerencia" style="display:none;margin-top:6px;font-size:0.83rem;color:#b45309;background:#fffbeb;border:1px solid #fcd34d;border-radius:8px;padding:8px 10px;cursor:pointer;">
+                        &iquest;Quisiste decir <b id="emailSugerido"></b>? <span style="text-decoration:underline;font-weight:700;">S&iacute;, corregir</span>
+                    </div>
+                </div>
+
+                <div id="payment-element"><!-- Stripe monta aqu&iacute; los campos de tarjeta --></div>
+
+                <div id="error-message" class="error-message" role="alert"></div>
+
+                <div class="order-bump" id="orderBump" onclick="toggleBump()">
+                    <div class="bump-cb"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></svg></div>
+                    <div class="bump-cuerpo">
+                        <h3>Agregar: Masterclass Agentes de Inteligencia Artificial <span>&middot; clase &uacute;nica</span></h3>
+                        <p>Aprende desde cero qu&eacute; son los agentes de IA, c&oacute;mo funcionan y c&oacute;mo pueden ayudarte en tu d&iacute;a a d&iacute;a.</p>
+                    </div>
+                    <div class="bump-der"><b>$9.90</b><s>$47</s></div>
+                </div>
+                
+
+                <div class="order-summary">
+                    <div class="summary-row"><span id="resPlanNombre">Membres&iacute;a Hydrop Club</span><span id="resPlanMonto">$29.00/mes</span></div>
+                    <div class="summary-row bump-line" id="bumpLine" style="display:none;"><span>Masterclass IA (pago &uacute;nico)</span><span>$9.90</span></div>
+                    <div class="summary-total"><span>Total hoy</span><span id="totalAmount">$29.00</span></div>
+                <div id="oktoNota" style="display:none;font-size:0.78rem;color:#7c3aed;text-align:right;margin-top:4px;font-weight:700;">+ Oktopus Starter: $29/mes &middot; suscripci&oacute;n aparte con la misma tarjeta</div>
+                    <div id="totalLocal" style="font-size:0.9rem;font-weight:800;color:#111827;text-align:right;margin-top:5px;"></div>
+                </div>
+
+                <button id="submit-btn" type="submit">
+                    <span id="btn-text">Pagar y activar mi acceso</span>
+                    <span id="btn-spinner" class="spinner" style="display:none;"></span>
+                </button>
+                <p class="secure-note">&#128274; Pago cifrado y seguro con Stripe</p>
+            </form>
+        </section>
+
+        <script>
+        (function () {
+            // Llave PUBLISHABLE de Stripe LIVE (es pública, puede ir en el navegador).
+            var STRIPE_PK = 'pk_test_TU_LLAVE_PUBLICA';
+            var PLAN_CENTS = { mensual: 2900, anual: 9900, vitalicio: 29700 };
+            var planActual = 'mensual';
+            var ACADEMY_CENTS = 2900;   // $29.00/mes
+            var BUMP_CENTS = 990;       // $9.90 pago unico (masterclass IA)
+
+            var stripe = Stripe(STRIPE_PK);
+            var bumpActive = false;
+
+            // ===== Tracking de atribución (CashinBot / Meta Ads) =====
+            // Captura utm_* y xcod de la URL y los conserva en sessionStorage
+            // (sobreviven recargas). Se envían al backend al pagar.
+            var TRACK_KEYS = ['utm_source','utm_medium','utm_campaign','utm_content','utm_adid','utm_term','xcod','campaign_id','medium_id','ad_id'];
+            function capturarTracking() {
+                var out = {};
+                try {
+                    var q = new URLSearchParams(window.location.search);
+                    var prev = {};
+                    try { prev = JSON.parse(sessionStorage.getItem('hydrop_tracking') || '{}'); } catch(e) {}
+                    TRACK_KEYS.forEach(function (k) {
+                        var v = q.get(k) || prev[k] || '';
+                        if (v && v.length <= 250) out[k] = v;
+                    });
+                    sessionStorage.setItem('hydrop_tracking', JSON.stringify(out));
+                } catch (e) {}
+                return out;
+            }
+            var trackingData = capturarTracking();
+
+            var elements = stripe.elements({
+                mode: 'subscription',
+                amount: 2900,
+                currency: 'usd',
+                appearance: {
+                    theme: 'stripe',
+                    variables: {
+                        colorPrimary: '#16a34a',
+                        colorBackground: '#ffffff',
+                        colorText: '#1f2937',
+                        colorDanger: '#dc2626',
+                        fontFamily: 'Inter, sans-serif',
+                        borderRadius: '10px'
+                    }
+                }
+            });
+            var paymentElement = elements.create('payment');
+            paymentElement.mount('#payment-element');
+
+            function totalCents() { return PLAN_CENTS[planActual] + (bumpActive ? BUMP_CENTS : 0); }
+            function totalMostrar() { return totalCents() + (bumpOktoActive ? 2900 : 0); }
+            var bumpOktoActive = false;
+            window.toggleBumpOkto = function () {
+                bumpOktoActive = !bumpOktoActive;
+                document.getElementById('orderBumpOkto').classList.toggle('active', bumpOktoActive);
+                var nota = document.getElementById('oktoNota');
+                if (nota) nota.style.display = bumpOktoActive ? 'block' : 'none';
+                document.getElementById('totalAmount').textContent = fmt(totalMostrar());
+                pintarLocal();
+            };
+            window.selPlan = function (p) {
+                planActual = p;
+                document.getElementById('planMensual').classList.toggle('on', p === 'mensual');
+                document.getElementById('planAnual').classList.toggle('on', p === 'anual');
+                document.getElementById('planVitalicio').classList.toggle('on', p === 'vitalicio');
+                var ETIQUETAS = {
+                    mensual: ['Membres&iacute;a Hydrop Club', '$29.00/mes'],
+                    anual: ['Membres&iacute;a Hydrop Club (anual)', '$99.00/a&ntilde;o'],
+                    vitalicio: ['Hydrop Club — Acceso Vitalicio', '$297.00 pago &uacute;nico']
+                };
+                document.getElementById('resPlanNombre').innerHTML = ETIQUETAS[p][0];
+                document.getElementById('resPlanMonto').innerHTML = ETIQUETAS[p][1];
+                document.getElementById('totalAmount').textContent = fmt(totalMostrar());
+                elements.update({ amount: totalCents(), mode: p === 'vitalicio' ? 'payment' : 'subscription' });
+                pintarLocal();
+            };
+            function fmt(c) { return '$' + (c / 100).toFixed(2); }
+
+
+            // ===== Detector de typos en el email (gmail.con, gmal.com, hotmial...) =====
+            (function () {
+                var DOMINIOS_TYPO = {
+                    'gmail.con':'gmail.com','gmail.co':'gmail.com','gmail.comm':'gmail.com','gmai.com':'gmail.com',
+                    'gmal.com':'gmail.com','gmial.com':'gmail.com','gnail.com':'gmail.com','gemail.com':'gmail.com',
+                    'hotmail.con':'hotmail.com','hotmial.com':'hotmail.com','hotmal.com':'hotmail.com','hormail.com':'hotmail.com',
+                    'outlook.con':'outlook.com','outlok.com':'outlook.com','iclod.com':'icloud.com','icloud.con':'icloud.com',
+                    'yaho.com':'yahoo.com','yahoo.con':'yahoo.com','live.con':'live.com'
+                };
+                var inp = document.getElementById('email');
+                var caja = document.getElementById('emailSugerencia');
+                var lbl = document.getElementById('emailSugerido');
+                var sugerido = '';
+                function revisar() {
+                    var v = (inp.value || '').trim().toLowerCase();
+                    var at = v.lastIndexOf('@');
+                    sugerido = '';
+                    caja.style.display = 'none';
+                    if (at < 1) return;
+                    var dominio = v.slice(at + 1);
+                    var mejor = DOMINIOS_TYPO[dominio];
+                    if (!mejor && /\.con$/.test(dominio)) mejor = dominio.replace(/\.con$/, '.com');
+                    if (mejor && mejor !== dominio) {
+                        sugerido = v.slice(0, at + 1) + mejor;
+                        lbl.textContent = sugerido;
+                        caja.style.display = 'block';
+                    }
+                }
+                inp.addEventListener('blur', revisar);
+                inp.addEventListener('input', function () { if (caja.style.display === 'block') revisar(); });
+                caja.addEventListener('click', function () {
+                    if (sugerido) { inp.value = sugerido; caja.style.display = 'none'; }
+                });
+            })();
+
+            // ===== Moneda local por IP (como Hotmart): solo REFERENCIA, el cobro es USD =====
+            var fx = null; // {moneda, tasa, locale}
+            var MONEDAS = { CO:['COP','es-CO','pesos colombianos'], MX:['MXN','es-MX','pesos mexicanos'],
+                PE:['PEN','es-PE','soles peruanos'], CL:['CLP','es-CL','pesos chilenos'],
+                AR:['ARS','es-AR','pesos argentinos'], BO:['BOB','es-BO','bolivianos'],
+                PY:['PYG','es-PY','guaran\u00edes'], UY:['UYU','es-UY','pesos uruguayos'],
+                GT:['GTQ','es-GT','quetzales'], DO:['DOP','es-DO','pesos dominicanos'],
+                CR:['CRC','es-CR','colones'], HN:['HNL','es-HN','lempiras'],
+                NI:['NIO','es-NI','c\u00f3rdobas'], BR:['BRL','pt-BR','reais'], ES:['EUR','es-ES','euros'] };
+            function fmtLocal(usd) {
+                if (!fx) return '';
+                try {
+                    return new Intl.NumberFormat(fx.locale, { style:'currency', currency:fx.moneda, maximumFractionDigits:0 }).format(usd * fx.tasa);
+                } catch(e) { return ''; }
+            }
+            function pintarLocal() {
+                if (!fx) return;
+                var pl = document.getElementById('precioLocal');
+                var tl = document.getElementById('totalLocal');
+                if (pl) pl.textContent = fx.bandera + ' $29 USD \u2248 ' + fmtLocal(29) + ' ' + fx.nombre + ' al mes';
+                if (tl) tl.textContent = fx.bandera + ' $' + (totalMostrar() / 100).toFixed(2) + ' USD \u2248 ' + fmtLocal(totalMostrar() / 100) + ' ' + fx.nombre;
+            }
+            (function initMonedaLocal() {
+                fetch('/api/geo').then(function(r){ return r.json(); }).then(function(g) {
+                    var m = MONEDAS[g.country];
+                    if (!m) return; // USD o pais sin mapeo: no mostramos nada
+                    return fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json')
+                    .then(function(r){ return r.json(); })
+                    .then(function(d){ var rates = {}; for (var k in d.usd) rates[k.toUpperCase()] = d.usd[k]; return { rates: rates }; })
+                    .catch(function(){ return fetch('https://open.er-api.com/v6/latest/USD').then(function(r){ return r.json(); }); })
+                    .then(function(d) {
+                        if (d && d.rates && d.rates[m[0]]) {
+                            var bandera = Array.prototype.map.call(g.country, function(c){ return String.fromCodePoint(127397 + c.charCodeAt(0)); }).join('');
+                            fx = { moneda: m[0], tasa: d.rates[m[0]], locale: m[1], nombre: m[2], bandera: bandera };
+                            pintarLocal();
+                        }
+                    });
+                }).catch(function(){ /* silencioso: sin conversion no pasa nada */ });
+            })();
+
+            window.toggleBump = function () {
+                bumpActive = !bumpActive;
+                document.getElementById('orderBump').classList.toggle('active', bumpActive);
+                document.getElementById('bumpLine').style.display = bumpActive ? 'flex' : 'none';
+                document.getElementById('totalAmount').textContent = fmt(totalMostrar());
+                elements.update({ amount: totalCents() });
+                pintarLocal();
+            };
+
+            var form = document.getElementById('payment-form');
+            var submitBtn = document.getElementById('submit-btn');
+            var btnText = document.getElementById('btn-text');
+            var btnSpinner = document.getElementById('btn-spinner');
+            var errorEl = document.getElementById('error-message');
+
+            function setLoading(on) {
+                submitBtn.disabled = on;
+                btnText.style.display = on ? 'none' : 'inline';
+                btnSpinner.style.display = on ? 'inline-block' : 'none';
+            }
+            function showError(msg) { errorEl.textContent = msg || ''; }
+
+            form.addEventListener('submit', async function (e) {
+                e.preventDefault();
+                showError('');
+                var email = document.getElementById('email').value.trim();
+                var nombre = document.getElementById('nombre').value.trim();
+                if (!nombre) { showError('Ingresa tu nombre.'); return; }
+                if (!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email)) { showError('Ingresa un correo valido.'); return; }
+
+                setLoading(true);
+
+                // 1) Validar los datos de tarjeta del Payment Element
+                var submitResult = await elements.submit();
+                if (submitResult.error) { showError(submitResult.error.message); setLoading(false); return; }
+
+                // 2) Crear la suscripcion en el backend
+                var resp, data;
+                try {
+                    resp = await fetch('/api/crear-pago', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({ email: email, nombre: nombre, bump: bumpActive, bumpOkto: bumpOktoActive, plan: planActual, tracking: trackingData })
+                    });
+                    data = await resp.json();
+                } catch (err) {
+                    showError('No pudimos conectar con el servidor. Intenta de nuevo.');
+                    setLoading(false);
+                    return;
+                }
+                if (!resp.ok || !data.clientSecret) {
+                    showError(data && data.error ? data.error : 'Error creando el pago.');
+                    setLoading(false);
+                    return;
+                }
+
+                // 3) Confirmar el pago (si sale bien, Stripe redirige a gracias.html)
+                var confirmResult = await stripe.confirmPayment({
+                    elements: elements,
+                    clientSecret: data.clientSecret,
+                    confirmParams: {
+                        return_url: window.location.origin + '/gracias.html?email=' + encodeURIComponent(email) + '&total=' + (totalMostrar() / 100).toFixed(2)
+                    }
+                });
+                if (confirmResult.error) { showError(confirmResult.error.message); setLoading(false); }
+            });
+        })();
+        </script>
+
+        <!-- Testimonials Carousel -->
+        <div class="testimonials-section">
+            <div class="testimonials-title">Lo que dicen nuestros estudiantes</div>
+            <div class="carousel-wrapper">
+                <div class="carousel-track" id="carouselTrack">
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio1" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio2" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio3" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio4" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio5" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio6" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio7" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio8" alt="Testimonio" loading="lazy"></div>
+                    <div class="carousel-slide"><img src="https://placehold.co/800x600/111/888?text=testimonio9" alt="Testimonio" loading="lazy"></div>
+                </div>
+            </div>
+            <div class="carousel-dots" id="carouselDots"></div>
+        </div>
+        <script>
+        (function(){
+            var track = document.getElementById('carouselTrack');
+            var dotsContainer = document.getElementById('carouselDots');
+            var slides = track.children.length;
+            var current = 0;
+            for(var i=0;i<slides;i++){
+                var dot = document.createElement('button');
+                dot.className = 'carousel-dot' + (i===0?' active':'');
+                dot.setAttribute('aria-label','Testimonio '+(i+1));
+                (function(idx){dot.onclick=function(){goTo(idx);};})(i);
+                dotsContainer.appendChild(dot);
+            }
+            function goTo(idx){
+                current=idx;
+                track.style.transform='translateX(-'+current*100+'%)';
+                var dots=dotsContainer.children;
+                for(var j=0;j<dots.length;j++) dots[j].className='carousel-dot'+(j===current?' active':'');
+            }
+            setInterval(function(){goTo((current+1)%slides);},4000);
+        })();
+        </script>
+
+        <!-- About Esteban -->
+        <div class="about-section">
+            <div class="about-card">
+                <img src="https://placehold.co/800x600/111/888?text=esteban1" alt="Esteban Martinez" class="about-photo">
+                <div class="about-content">
+                    <div class="about-name">Esteban Mart&iacute;nez</div>
+                    <div class="about-handle">@esteban.hype &bull; Fundador de Hydrop Club</div>
+                    <p class="about-text">
+                        Esteban es un colombiano nacido en Chinchin&aacute;, Caldas. Con solo 26 a&ntilde;os y m&aacute;s de 5 a&ntilde;os en comercio electr&oacute;nico, ha formado a m&aacute;s de 20,000 estudiantes en distintos programas. &Eacute;l y sus estudiantes han facturado en conjunto m&aacute;s de $8 millones de d&oacute;lares. Ha dado conferencias en m&aacute;s de 6 pa&iacute;ses y su pasi&oacute;n es ense&ntilde;ar a las personas a mejorar su calidad de vida a trav&eacute;s de los negocios digitales, demostrando que cualquiera puede lograr grandes cosas.
+                    </p>
+                </div>
+            </div>
+        </div>
+
+        <!-- Trust Badges -->
+        <section class="trust-badges" aria-label="Garant&iacute;as de compra">
+            <div class="trust-badge">
+                <div class="trust-badge-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+                    </svg>
+                </div>
+                <span class="trust-badge-label">Pago 100%<br>Seguro</span>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/>
+                        <polyline points="22 4 12 14.01 9 11.01"/>
+                    </svg>
+                </div>
+                <span class="trust-badge-label">Garant&iacute;a de<br>7 d&iacute;as</span>
+            </div>
+            <div class="trust-badge">
+                <div class="trust-badge-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                        <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                    </svg>
+                </div>
+                <span class="trust-badge-label">Soporte en<br>horario laboral</span>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        HYDROP.COM.CO | TODOS LOS DERECHOS RESERVADOS
+    </footer>
+
+</body>
+</html>
